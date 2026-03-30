@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LENS — Camera Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="logo">LENS</div>
+  <div class="header-info">WEB CAMERA STUDIO</div>
+</header>
+
+<main>
+  <!-- Viewfinder -->
+  <section class="viewfinder-panel">
+    <div class="viewfinder-wrap">
+      <!-- Corner brackets -->
+      <div class="bracket-tr"></div>
+      <div class="bracket-bl"></div>
+      <div class="scan-overlay"></div>
+      <div class="flash" id="flash"></div>
+
+      <div class="hud-top">
+        <span class="rec-dot" id="recDot" style="display:none"></span>
+        <span id="hudLabel">READY</span>
+      </div>
+      <div class="hud-shot" id="hudShot"></div>
+      <div class="hud-bottom" id="hudTime">--:--:--</div>
+
+      <!-- 카운트다운 오버레이 -->
+      <div class="countdown-overlay" id="countdownOverlay">
+        <div class="countdown-number" id="countdownNumber"></div>
+        <div class="countdown-label" id="countdownLabel"></div>
+      </div>
+
+      <video id="video" autoplay playsinline muted></video>
+
+      <!-- Camera OFF overlay -->
+      <div class="cam-off-overlay" id="camOffOverlay">
+        <div class="off-icon">⏻</div>
+        <p>CAMERA OFF</p>
+      </div>
+
+      <!-- Start screen -->
+      <div class="start-screen" id="startScreen">
+        <div class="icon">📷</div>
+        <p>카메라를 시작하려면<br>아래 버튼을 누르세요</p>
+        <button class="btn btn-start" onclick="startCamera()">카메라 시작</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-secondary" id="switchBtn" onclick="switchCamera()" style="display:none">⇄ 전환</button>
+      <button class="btn btn-shutter" id="shutterBtn" onclick="startBurstCapture()" title="촬영 (Space)" style="display:none">●</button>
+      <button class="btn-cam-toggle cam-on" id="camToggleBtn" onclick="toggleCamera()" style="display:none">ON</button>
+      <span class="counter-badge" id="counterBadge"></span>
+    </div>
+
+    <!-- Filter strip -->
+    <div class="filter-strip-wrap" id="filterStripWrap">
+      <div class="filter-strip-label">FILTER</div>
+      <div class="filter-strip" id="filterStrip"></div>
+    </div>
+  </section>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>GALLERY</h2>
+      <p id="photoCount">0 STRIPS</p>
+    </div>
+
+    <div id="gallery">
+      <div class="gallery-empty" id="emptyMsg">
+        <div class="empty-icon">🎞</div>
+        <p>촬영한 스트립이<br>여기에 표시됩니다</p>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="btn-save-all" id="saveAllBtn" onclick="saveAll()" disabled>
+        전체 저장 (<span id="saveCount">0</span>장)
+      </button>
+    </div>
+  </aside>
+</main>
+
+<canvas id="canvas"></canvas>
+<canvas id="stripCanvas"></canvas>
+
+<script src="main.js"></script>
+
+</body>
+</html>
